@@ -3261,6 +3261,18 @@ var PRAYERS = [
 
 var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 function digits(s){ return lang==="bn" ? String(s).replace(/[0-9]/g, function(c){ return BN_DIGITS[+c]; }) : String(s); }
+/* Hijri month names are kept here, not taken from the browser's locale
+   data: some browsers have no Bengali names for the Islamic calendar and
+   fall back to Gregorian month names (e.g. Rajab shown as "জুলাই"). The
+   numeric Hijri month from Intl is mapped through these lists instead. */
+var HIJRI_MONTHS_BN = ["মহররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি",
+  "রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"];
+var HIJRI_MONTHS_EN = ["Muharram","Safar","Rabiul Awwal","Rabi-us-Sani","Jumadal Awwal","Jumadas Sani",
+  "Rajab","Shaban","Ramadan","Shawwal","Dhul Qa'dah","Dhul Hijjah"];
+function hijriMonthName(monthNumber){
+  var names = lang === "bn" ? HIJRI_MONTHS_BN : HIJRI_MONTHS_EN;
+  return names[monthNumber - 1] || "";
+}
 /* Waqt start times are rounded UP to the next minute, so a displayed time
    is never before the waqt actually begins; sunrise (the end of Fajr) is
    rounded DOWN for the same reason. The clock passes no key and rounds
@@ -3381,10 +3393,10 @@ function renderDates(now){
     /* Bangladesh sighting runs a day behind the Umm al-Qura calendar,
        so read the Hijri date of the day before. */
     hijriBase = new Date(hijriBase.getTime() - 86400000);
-    var hp = new Intl.DateTimeFormat(locale + "-u-ca-islamic-umalqura",{ timeZone:"Asia/Dhaka", day:"numeric", month:"long", year:"numeric" }).formatToParts(hijriBase);
-    var ho = {}; hp.forEach(function(x){ ho[x.type]=x.value; });
+    var hp = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{ timeZone:"Asia/Dhaka", day:"numeric", month:"numeric", year:"numeric" }).formatToParts(hijriBase);
+    var ho = {}; hp.forEach(function(x){ if (x.type !== "era") ho[x.type] = +x.value; });
     document.getElementById("today-hijri").textContent =
-      ho.day + " " + ho.month + ", " + ho.year + (lang==="bn" ? " হিজরি" : " AH");
+      digits(ho.day) + " " + hijriMonthName(ho.month) + ", " + digits(ho.year) + (lang==="bn" ? " হিজরি" : " AH");
   }catch(e){ document.getElementById("today-hijri").textContent = ""; }
 }
 
@@ -3471,10 +3483,10 @@ function renderMonth(){
     var weekday = new Intl.DateTimeFormat(locale, { weekday:"short", timeZone:"UTC" }).format(dt);
     var hijri = "";
     try{
-      var hp = new Intl.DateTimeFormat(locale + "-u-ca-islamic-umalqura",
-        { timeZone:"Asia/Dhaka", day:"numeric", month:"short" }).formatToParts(new Date(Date.UTC(y, m - 1, d - 1, 6)));
-      var ho = {}; hp.forEach(function(x){ ho[x.type] = x.value; });
-      hijri = ho.day + " " + ho.month;
+      var hp = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",
+        { timeZone:"Asia/Dhaka", day:"numeric", month:"numeric" }).formatToParts(new Date(Date.UTC(y, m - 1, d - 1, 6)));
+      var ho = {}; hp.forEach(function(x){ if (x.type !== "era") ho[x.type] = +x.value; });
+      hijri = digits(ho.day) + " " + hijriMonthName(ho.month);
     }catch(e){}
     var isExtra = d < winStart || d > winEnd;
     rows += '<tr class="' + (isToday ? "is-today" : "") + (isFriday ? " is-friday" : "") + (isExtra ? " m-extra" : "") + '">'
