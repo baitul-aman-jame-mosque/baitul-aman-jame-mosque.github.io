@@ -2052,9 +2052,12 @@ html[lang="en"] .foot-brand h2{font-family:"Marcellus",serif;font-weight:400}
 .foot-contact-list a{min-height:0;padding:0}
 .foot-contact-list a::before{display:none}
 .foot-bottom{border-top:1px solid rgba(220,192,132,.22);background:rgba(0,0,0,.24)}
-.foot-bottom-in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;
-  align-items:center;padding-top:18px;padding-bottom:18px}
-.foot-copy,.foot-credit{margin:0;min-width:0;font-size:13.5px;color:#9db8a9;overflow-wrap:break-word}
+.foot-bottom-in{display:flex;flex-direction:column;gap:5px;justify-content:center;
+  align-items:center;text-align:center;padding-top:20px;padding-bottom:20px}
+.foot-copy{margin:0;min-width:0;max-width:760px;font-size:15.5px;font-weight:600;
+  line-height:1.65;color:#eef3e4;overflow-wrap:break-word;text-wrap:balance}
+.foot-credit{margin:0;min-width:0;font-size:13.5px;line-height:1.6;color:#9db8a9;overflow-wrap:break-word}
+.foot-notice{margin:0;min-width:0;font-size:12px;line-height:1.6;color:#86a594;overflow-wrap:break-word}
 .foot-credit b{color:#f7f2df;font-weight:600}
 @media(max-width:880px){
   .foot-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 40px}
@@ -2843,7 +2846,8 @@ html[data-text-size] .foot-credit{min-width:0}
   </div>
   <div class="foot-bottom">
     <div class="wrap foot-bottom-in">
-      <p class="foot-copy">© <span id="foot-year">2026</span> <span data-i18n="footCopy">বাইতুল আমান জামে মসজিদ · সর্বস্বত্ব সংরক্ষিত</span></p>
+      <p class="foot-copy">© <span id="foot-year">2026</span> <span data-i18n="footCopy">বাইতুল আমান জামে মসজিদ ওয়েবসাইট · সর্বস্বত্ব সংরক্ষিত: Nazmul Huda</span></p>
+      <p class="foot-notice" data-i18n="footNotice">অনুমতি ছাড়া লেখা, ছবি ও নকশা কপি করা নিষেধ।</p>
       <p class="foot-credit"><span data-i18n="devRole">ওয়েব ডিজাইনার ও ডেভেলপার</span>: <b>Nazmul Huda</b></p>
     </div>
   </div>
@@ -2911,7 +2915,8 @@ var STR = {
     footMaps:"গুগল ম্যাপস",
     footBase:"জামাতের সময়ের জন্য মসজিদের নোটিশ বোর্ড অনুসরণ করুন।",
     devRole:"ওয়েব ডিজাইনার ও ডেভেলপার",
-    footCopy:"বাইতুল আমান জামে মসজিদ · সর্বস্বত্ব সংরক্ষিত",
+    footCopy:"বাইতুল আমান জামে মসজিদ ওয়েবসাইট · সর্বস্বত্ব সংরক্ষিত: Nazmul Huda",
+    footNotice:"অনুমতি ছাড়া লেখা, ছবি ও নকশা কপি করা নিষেধ।",
     noticeTitle:"নোটিশ বোর্ড", noticeSub:"জানাজা, মাহফিল, ঈদ ও কমিটির ঘোষণা এই বোর্ডে প্রকাশ করা হয়।",
     noNoticeTitle:"এখন কোনো নোটিশ নেই",
     noNoticeBody:"নতুন কোনো ঘোষণা এলে এই বোর্ডেই জানানো হবে।",
@@ -3057,8 +3062,9 @@ var STR = {
     footBody:"Paschim Dharmaganj, Fatulla, Narayanganj — Enayetnagar Union, Ward 6",
     footMaps:"Google Maps",
     footBase:"For jamaat times, please follow the mosque notice board.",
-    devRole:"Web Designer & Developer",
-    footCopy:"Baitul Aman Jame Mosque · All rights reserved",
+    devRole:"Web designer & developer",
+    footCopy:"Baitul Aman Jame Mosque Website · All rights reserved: Nazmul Huda",
+    footNotice:"Copying text, photos and design without permission is prohibited.",
     noticeTitle:"Notice Board", noticeSub:"Janaza, mahfil, Eid and committee announcements are published on this board.",
     noNoticeTitle:"No notices at the moment",
     noNoticeBody:"New announcements will be posted on this board.",
