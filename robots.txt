@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baitul-aman-jame-mosque.github.io/sitemap.xml
